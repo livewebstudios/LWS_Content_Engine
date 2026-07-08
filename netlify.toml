@@ -1,0 +1,20 @@
+# LWS Content Engine - Netlify configuration
+# No build step. The dashboard is static files in /public, logic lives in functions.
+
+[build]
+  publish = "public"
+  # Data-only commits (batch progress, approvals, topic history) skip the rebuild.
+  # Functions read data live from the GitHub API, so nothing goes stale.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)data'"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Fires Monday 01:00 and 02:00 UTC. The function only proceeds when that instant
+# is 9:00 PM Sunday in America/New_York, so exactly one firing runs per week,
+# year round, on both sides of a DST change.
+[functions."scheduled-generate"]
+  schedule = "0 1,2 * * 1"

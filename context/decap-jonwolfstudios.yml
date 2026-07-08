@@ -1,0 +1,52 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "images/uploads"
+
+site_url: https://jonwolfstudios.com
+display_url: https://jonwolfstudios.com
+logo_url: https://jonwolfstudios.com/images/logo.png
+
+collections:
+  - name: "content"
+    label: "Site Content"
+    files:
+      - name: "shows"
+        label: "Shows"
+        file: "_content/shows.json"
+        description: "Live dates. Newest show up top on the site; the page reveals 15 at a time. Mark a show 'Past' once it has happened."
+        fields:
+          - label: "Shows"
+            name: "shows"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.venue}} ({{fields.city}}, {{fields.state}})"
+            fields:
+              - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Day of Week", name: "day", widget: "string", required: false, hint: "e.g. Saturday" }
+              - { label: "Venue", name: "venue", widget: "string" }
+              - { label: "City", name: "city", widget: "string" }
+              - { label: "State", name: "state", widget: "string", default: "NJ" }
+              - { label: "Act", name: "act", widget: "select", options: ["The British Invasion Years", "Jon Wolf Solo Piano", "Private Event"], default: "The British Invasion Years" }
+              - { label: "Past show?", name: "past", widget: "boolean", default: false }
+              - { label: "Time", name: "time", widget: "string", required: false, hint: "e.g. 8:00 PM" }
+              - { label: "Tickets URL", name: "tickets_url", widget: "string", required: false }
+              - { label: "RSVP URL", name: "rsvp_url", widget: "string", required: false }
+
+      - name: "posts"
+        label: "Notes (Blog)"
+        file: "_content/posts.json"
+        description: "Short posts. Tag controls the accent color: music = amber, web = blue."
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string", hint: "lowercase-with-dashes, becomes the URL" }
+              - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Tag", name: "tag", widget: "select", options: ["music", "web"], default: "music" }
+              - { label: "Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Body", name: "body", widget: "markdown" }

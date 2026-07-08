@@ -1,0 +1,10 @@
+{
+  "name": "lws-content-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Weekly multi-platform content dashboard for Live Web Studios. Zero runtime dependencies.",
+  "scripts": {
+    "dry-run": "node scripts/dry-run.mjs"
+  }
+}

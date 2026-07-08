@@ -1,0 +1,41 @@
+{
+  "_note": "Publish mapping distilled from the Decap configs in /context. The publish function follows this file exactly. When the livewebphotos Decap config arrives, fill in its block and set ready to true.",
+  "livewebstudios": {
+    "label": "livewebstudios.com",
+    "repo": "livewebstudios",
+    "ready": true,
+    "type": "markdown_folder",
+    "folder": "_posts",
+    "filenamePattern": "{date}-{slug}.md",
+    "decapSource": "context/decap-livewebstudios.yml",
+    "categories": [
+      "AI",
+      "SEO",
+      "Web Design",
+      "Web Hosting",
+      "WordPress",
+      "Case Study",
+      "Small Business",
+      "LWS News",
+      "Tutorial"
+    ]
+  },
+  "livewebphotos": {
+    "label": "livewebphotos.com",
+    "repo": "livewebphotos",
+    "ready": false,
+    "pendingReason": "Decap config not provided yet. Add context/decap-livewebphotos.yml, fill in this block, set ready to true.",
+    "type": null
+  },
+  "jonwolfstudios": {
+    "label": "jonwolfstudios.com",
+    "repo": "jonwolfstudios",
+    "ready": true,
+    "type": "json_list",
+    "file": "_content/posts.json",
+    "listKey": "posts",
+    "prepend": true,
+    "decapSource": "context/decap-jonwolfstudios.yml",
+    "tags": ["music", "web"]
+  }
+}

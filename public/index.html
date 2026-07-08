@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LWS Content Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lock" class="lock hidden">
+    <div class="lock-box">
+      <div class="lock-brand">
+        <img src="images/logoRGB.png" alt="Live Web Studios" class="logo" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden')">
+        <span class="wordmark hidden"><b>LWS</b> LIVE WEB STUDIOS</span>
+      </div>
+      <h1>CONTENT ENGINE</h1>
+      <p>Enter the dashboard password.</p>
+      <form id="lock-form">
+        <input type="password" id="lock-input" autocomplete="current-password" placeholder="Password">
+        <button type="submit" class="btn primary">UNLOCK</button>
+      </form>
+      <p id="lock-error" class="lock-error hidden"></p>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <img src="images/logoRGB.png" alt="Live Web Studios" class="logo" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden')">
+      <span class="wordmark hidden"><b>LWS</b> LIVE WEB STUDIOS</span>
+      <span class="app-name">CONTENT ENGINE</span>
+    </div>
+    <nav id="nav">
+      <a href="#week" data-view="week" class="active">THIS WEEK</a>
+      <a href="#topics" data-view="topics">TOPICS</a>
+      <a href="#history" data-view="history">HISTORY</a>
+      <a href="#setup" data-view="setup">SETUP</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="loading">Loading…</div>
+  </main>
+
+  <footer class="foot">
+    <span>LWS Content Engine · nothing publishes without your approval, ever</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
